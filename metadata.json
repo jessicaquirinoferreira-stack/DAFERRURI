@@ -1,0 +1,6 @@
+{
+  "name": "DaFeruri",
+  "description": "Loja virtual e-commerce moderna e sofisticada para DaFeruri (maquiagem, cosméticos, acessórios e perfumes) com banner rotativo, vitrine em tempo real, carrinho com cálculo de frete ViaCEP, fechamento direto via WhatsApp e painel administrativo completo com PDV e gerador de cupons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "products": {
+      "title": "Product",
+      "description": "Store products available in the DaFeruri catalog",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "price": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "category": { "type": "string", "enum": ["Maquiagem", "Cosméticos", "Acessórios", "Perfumes"] },
+        "stock": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "images": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "price", "category", "stock", "isActive"]
+    },
+    "banners": {
+      "title": "Banner",
+      "description": "Rotating hero showcase banners for the storefront",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 150 },
+        "subtitle": { "type": "string", "maxLength": 250 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "buttonText": { "type": "string", "maxLength": 50 },
+        "buttonLink": { "type": "string", "maxLength": 200 },
+        "order": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "imageUrl", "isActive"]
+    },
+    "coupons": {
+      "title": "Coupon",
+      "description": "Promotional discount codes for cart and POS",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string", "maxLength": 30 },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "discountValue": { "type": "number" },
+        "minOrderValue": { "type": "number" },
+        "maxUses": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "expiresAt": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["code", "discountType", "discountValue", "isActive"]
+    },
+    "settings": {
+      "title": "StoreSettings",
+      "description": "General store contact, WhatsApp and social network configurations",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "address": { "type": "string", "maxLength": 300 },
+        "email": { "type": "string", "maxLength": 150 },
+        "freeShippingThreshold": { "type": "number" },
+        "whatsappOrderTemplate": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "orders": {
+      "title": "Order",
+      "description": "Placed orders through WhatsApp checkout and POS sales history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderNumber": { "type": "string", "maxLength": 50 },
+        "customerName": { "type": "string", "maxLength": 150 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerAddress": { "type": "string", "maxLength": 500 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shipping": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 50 },
+        "status": { "type": "string", "enum": ["Pendente", "Confirmado", "Enviado", "Entregue", "Cancelado"] },
+        "source": { "type": "string", "enum": ["whatsapp", "pos"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["orderNumber", "items", "total", "source"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "products",
+      "description": "Products catalog items"
+    },
+    "/banners/{bannerId}": {
+      "schema": "banners",
+      "description": "Hero slider promotional banners"
+    },
+    "/coupons/{couponId}": {
+      "schema": "coupons",
+      "description": "Discount coupon definitions"
+    },
+    "/settings/{settingId}": {
+      "schema": "settings",
+      "description": "Store configuration and social links"
+    },
+    "/orders/{orderId}": {
+      "schema": "orders",
+      "description": "Customer orders and POS sales history"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+  }
+
+  h1, h2, h3, .font-serif-luxury {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-cinzel {
+    font-family: 'Cinzel', serif;
+  }
+}
+
+/* Custom Rose Gold Metallic Gradient & Glow Utilities */
+.bg-rose-gold-gradient {
+  background: linear-gradient(135deg, #F5C4BC 0%, #E8A09A 50%, #D48982 100%);
+}
+
+.bg-rose-gold-dark {
+  background: linear-gradient(135deg, #241817 0%, #1A1312 50%, #0F0A0A 100%);
+}
+
+.text-rose-gold-gradient {
+  background: linear-gradient(135deg, #FDF8F7 0%, #F5C4BC 30%, #E8A09A 70%, #D48982 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-rose-gold-metallic {
+  background: linear-gradient(135deg, #FBF0EE 0%, #F5C4BC 25%, #E8A09A 60%, #B86B64 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.border-rose-gold-subtle {
+  border-color: rgba(232, 160, 154, 0.25);
+}
+
+.border-rose-gold-glow {
+  border-color: rgba(232, 160, 154, 0.6);
+  box-shadow: 0 0 15px rgba(232, 160, 154, 0.15);
+}
+
+.shadow-rose-gold {
+  box-shadow: 0 10px 25px -5px rgba(232, 160, 154, 0.25), 0 8px 10px -6px rgba(232, 160, 154, 0.2);
+}
+
+.shadow-rose-gold-sm {
+  box-shadow: 0 4px 12px rgba(232, 160, 154, 0.18);
+}
+
+/* Glassmorphism */
+.glass-panel-dark {
+  background: rgba(17, 17, 17, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-panel-light {
+  background: rgba(253, 248, 247, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Custom smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0D0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A1F1E;
+  border-radius: 4px;
+  border: 1px solid rgba(232, 160, 154, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E8A09A;
+}
